@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Признаки подобия треугольников · Геометрия, 8 класс</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f0;--surface:#fffefa;--ink:#192c38;--muted:#4f626a;--line:#dddcd1;--teal:#116558;--teal-soft:#dceee7;--blue:#255ab0;--plum:#942b68;--orange:#a54b18}
+*{box-sizing:border-box}
+html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;opacity:.51}
+.shell{width:min(1380px,100% - 48px);margin:auto;padding:26px 0 calc(99px + env(safe-area-inset-bottom))}
+.masthead{display:flex;gap:12px;align-items:center;margin:0 0 20px;color:var(--teal);font-weight:750;font-size:.84rem;letter-spacing:.055em}
+.emblem{display:grid;place-items:center;width:36px;height:36px;border:1px solid #a8c5b9;border-radius:10px;background:var(--teal-soft)}
+.emblem svg{width:25px;height:25px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 13px;padding:11px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.tab-group{display:flex;gap:4px}
+.tab-group+.tab-group{border-left:1px solid var(--line);padding-left:12px}
+.tab{min-width:37px;min-height:39px;border:0;border-radius:8px;background:transparent;padding:5px 9px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.tab:hover,.minor:hover:not(:disabled){background:#efeee6}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+.theory-tab{padding-inline:13px}
+h1,h2,h3,p{margin:0}
+h1,h2.display{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(2.1rem,4.7vw,3.65rem);margin:0 0 17px;max-width:1000px}
+.theory{padding-top:31px}
+.definition{max-width:950px;margin-bottom:16px;font-size:1rem}
+.definition p+p{margin-top:5px}
+.expr{white-space:nowrap}
+.criteria-nav{display:flex;flex-wrap:wrap;gap:7px}
+.criterion-button{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 11px;font-size:.9rem;font-weight:700}
+.criterion-button:hover{background:#eeefe7}
+.criterion-button[aria-current="true"]{border-color:#a4c8b9;background:var(--teal-soft);color:var(--teal)}
+.criterion-view{padding-top:16px}
+.sheet{background-color:#f0f4ef;background-image:radial-gradient(#a8bdb3 0.75px,transparent 0.75px);background-size:16px 16px;border:1px solid #d7e3da;border-radius:12px}
+.primary,.minor{border:1px solid transparent;border-radius:9px;min-height:45px;padding:8px 14px;font-weight:750}
+.primary{background:var(--teal);color:#fff}
+.primary:hover:not(:disabled){background:#0d5146}
+.minor{background:var(--surface);border-color:var(--line)}
+.task,.criterion-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,.48fr);grid-template-areas:"intro intro" "visual solution";gap:15px 19px;align-items:start}
+.task{padding-top:24px}
+.intro{grid-area:intro}
+.display{font-size:clamp(2.04rem,4.4vw,3.35rem);margin-bottom:10px}
+.condition{font-size:1.06rem;max-width:930px}
+.visual{grid-area:visual;position:relative;min-width:0}
+.visual svg{display:block;width:100%;height:auto}
+.solution{grid-area:solution;min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.solution-head{padding:16px 17px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.solution-head h3{font-size:1.03rem}
+.replay{font-size:.83rem;background:transparent;border:0;border-radius:6px;color:var(--teal);padding:5px 3px;font-weight:750}
+.replay:hover:not(:disabled){text-decoration:underline}
+.steps{margin:12px 16px 16px;padding:0;list-style:none;display:grid;gap:5px}
+.step{border:1px solid transparent;border-radius:9px;color:var(--muted)}
+.step-button{display:flex;text-align:left;gap:9px;align-items:center;width:100%;padding:7px 8px;border:0;background:transparent;border-radius:8px;font-size:.92rem;font-weight:680}
+.step-button:disabled{opacity:.78}
+.step-button:hover:not(:disabled){background:#edf3ee}
+.step-no{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#eaece5;font-size:.77rem}
+.complete .step-no{background:var(--teal-soft);color:var(--teal)}
+.active{background:#edf5ef;border-color:#b7d2c2;color:var(--ink)}
+.active .step-no{background:var(--teal);color:#fff}
+.step-copy{padding:0 11px 11px 41px;font-size:.93rem;animation:appear .32s ease both}
+.step-copy p+p{margin-top:6px}
+.answer{margin:0 16px 15px;padding:8px 12px;border-radius:8px;background:var(--teal-soft);color:#124c40;font-weight:750}
+.controls{position:fixed;z-index:5;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -4px 18px #192c380b}
+.controls-inner{width:min(1380px,100% - 48px);height:66px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:auto}
+.controls{padding-bottom:env(safe-area-inset-bottom)}
+.controls button{height:46px;padding-block:4px}
+.controls .minor{justify-self:start}
+.counter{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.next{justify-self:end;text-align:center;line-height:1.2}
+.fraction{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.13;margin:.14em .1em;font-variant-numeric:tabular-nums}
+.fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em .05em}
+.fraction>span:last-child{padding:.05em .15em 0}
+.blue{color:var(--blue)}.plum{color:var(--plum)}.orange{color:var(--orange)}
+.diagram{overflow:visible}
+.face{fill:#fffefa;fill-opacity:.85;stroke:#263c46;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.alt-face{fill:#dbeae4;fill-opacity:.6}
+.dot{fill:#263c46}
+.vertex,.data-label{paint-order:stroke;stroke:#f3f6f0;stroke-width:5px;stroke-linejoin:round}
+.vertex{font:bold italic 23px Georgia,serif;fill:var(--ink)}
+.data-label{font:bold 16px system-ui,sans-serif;fill:#233b46}
+
+.angle,.edge,.parallel{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.angle{stroke-width:3.2}.edge{stroke-width:5.4}.parallel{stroke-width:3}
+.parallel{color:var(--teal)}
+.guide{fill:none;stroke:currentColor;stroke-width:1.65;stroke-dasharray:5 6;opacity:.61}
+.endpoint{fill:currentColor}
+.mark-text{fill:currentColor}
+.fresh{animation:mark .54s ease both}
+.fresh .draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .68s ease both}
+.fresh.second{animation-delay:.16s}
+.fresh.second .draw{animation-delay:.16s}
+.match{fill:#248b74;fill-opacity:.16;stroke:var(--teal);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mark{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:920px){.task,.criterion-view{grid-template-columns:minmax(0,1fr) minmax(254px,.62fr);gap:13px}.shell,.controls-inner{width:min(100% - 32px,1380px)}}
+@media(max-width:730px){.shell,.controls-inner{width:calc(100% - 24px)}.shell{padding-top:17px}.masthead{margin-bottom:12px}.tabs{gap:4px 7px;padding:7px}.tab-group{gap:2px}.tab-group+.tab-group{padding-left:6px}.tab{min-width:37px}.task,.criterion-view{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "visual" "solution"}.task{padding-top:20px}.theory{padding-top:22px}.step:not(.active){display:none}.vertex{font-size:28px}.data-label{font-size:20px}.controls-inner{gap:6px}.controls button{padding-inline:8px;font-size:.89rem}.counter{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <span class="emblem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 23 12 5l13 18ZM7 17h14"/></svg></span>
+    <span>Геометрия · 8 класс</span>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Теория и задачи"></nav>
+  <section id="panel" role="tabpanel"></section>
+</main>
+<footer class="controls" aria-label="Навигация по шагам">
+  <div class="controls-inner">
+    <button type="button" id="prev" class="minor">← Назад</button>
+    <span id="counter" class="counter" aria-live="polite"></span>
+    <button type="button" id="next" class="primary next">Дальше →</button>
+  </div>
+</footer>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const frac = (a,b) => '<span class="fraction"><span>'+a+'</span><span>'+b+'</span></span>';
+const formula = s => '<span class="expr">'+s+'</span>';
+const scaleLine = (a,b,c,d) => frac(a,b)+' = '+frac(c,d);
+const names = 'ABC DEF';
+const deg = n => n*Math.PI/180;
+const colors = ['blue','plum','orange'];
+
+const criterionNames = ['Первый признак','Второй признак','Третий признак'];
+const criteria = [
+  {name:'По двум углам', definition:'Если два угла одного треугольника соответственно равны двум углам другого треугольника, то такие треугольники подобны.'},
+  {name:'По двум сторонам и углу между ними', definition:'Если две стороны одного треугольника соответственно пропорциональны двум сторонам другого треугольника и углы между этими сторонами равны, то такие треугольники подобны.'},
+  {name:'По трём сторонам', definition:'Если три стороны одного треугольника соответственно пропорциональны трём сторонам другого треугольника, то такие треугольники подобны.'}
+];
+
+const angleMark = (index, color, right = false) => ({type:'angle',index,color,right});
+const edgeMark = (index, color) => ({type:'edge',index,color});
+const parallelMark = index => ({type:'parallel',index,color:0});
+const givenEdge = (triangle,index,value) => ({type:'edge',triangle,index,value});
+const givenAngle = (triangle,index,value) => ({type:'angle',triangle,index,value});
+const common = ['Сначала найдите пары равных углов.', 'Сравните стороны и проверьте угол между ними.', 'Сопоставьте стороны и сравните их отношения.'];
+const identify = (title,html,marks = [],extra = {}) => ({title,html,marks,...extra});
+
+function aa(title, data) {
+  const {vertices=names, shape, layout, condition, given, first, second, indices=[0,1], right=[], resultTitle, result, answer} = data;
+  const [left,rightName] = vertices.split(' ');
+  return {title, vertices, shape, layout, condition, given, answer, intro:common[0], steps:[
+    identify('Первая пара углов',first,[angleMark(indices[0],0,right.includes(indices[0]))]),
+    identify('Вторая пара углов',second,[angleMark(indices[1],1,right.includes(indices[1]))]),
+    identify('Доказываем подобие',formula('△'+left+' ∼ △'+rightName)+' по первому признаку. '+correspondence(left,rightName),[],{match:true}),
+    identify(resultTitle,result,data.resultMarks||[],{clean:!!data.resultMarks, reveal:data.reveal||[]})
+  ]};
+}
+
+function sas(title, data) {
+  const {vertices=names, shape, layout, condition, given, ratios, angle, right=false, resultTitle, result, answer} = data;
+  const [left,rightName] = vertices.split(' ');
+  return {title, vertices, shape, layout, condition, given, answer, intro:common[1], steps:[
+    identify('Сравниваем две пары сторон',ratios,[edgeMark(0,0),edgeMark(1,1)]),
+    identify('Проверяем угол между сторонами',angle,[angleMark(0,2,right)]),
+    identify('Доказываем подобие',formula('△'+left+' ∼ △'+rightName)+' по второму признаку. '+correspondence(left,rightName),[],{match:true}),
+    identify(resultTitle,result,data.resultMarks||[],{clean:!!data.resultMarks, reveal:data.reveal||[]})
+  ]};
+}
+
+function sss(title, data) {
+  const {vertices=names, shape, layout, condition, given, first, second, third, prep, resultTitle, result, answer} = data;
+  const [left,rightName] = vertices.split(' ');
+  return {title, vertices, shape, layout, condition, given, answer, intro:common[2], steps:[
+    ...(prep?[prep]:[]),
+    identify('Сопоставляем первую пару сторон',first,[edgeMark(0,0)]),
+    identify('Сопоставляем вторую пару сторон',second,[edgeMark(1,1)]),
+    identify('Сопоставляем третью пару сторон',third,[edgeMark(2,2)]),
+    identify('Доказываем подобие',formula('△'+left+' ∼ △'+rightName)+' по третьему признаку. '+correspondence(left,rightName),[],{match:true}),
+    identify(resultTitle,result,data.resultMarks||[],{clean:!!data.resultMarks, reveal:data.reveal||[]})
+  ]};
+}
+
+function correspondence(left,right) {
+  return 'Вершины соответствуют друг другу в том же порядке: '+[...left].map((letter,i)=>formula(letter+' ↔ '+right[i])).join(', ')+'.';
+}
+
+// Стороны задаются в порядке AB, AC, BC. Углы задаются при A и B.
+const byAngles = (a,b) => [1,Math.sin(deg(b))/Math.sin(deg(180-a-b)),a];
+const bySides = (ab,ac,bc) => [ab,ac,Math.acos((ab*ab+ac*ac-bc*bc)/(2*ab*ac))*180/Math.PI];
+const tasks = [
+  aa('Два равных угла',{
+    shape:byAngles(48,67),
+    condition:'В треугольниках ABC и DEF ∠A = ∠D = 48°, ∠B = ∠E = 67°. Докажите подобие и найдите угол F.',
+    given:[givenAngle(0,0,'48°'),givenAngle(1,0,'48°'),givenAngle(0,1,'67°'),givenAngle(1,1,'67°'),givenAngle(1,2,'?')],
+    first:'Отметим углы A и D. Оба равны 48°.',
+    second:'Отметим углы B и E. Оба равны 67°.',
+    resultTitle:'Находим угол F',
+    result:'В треугольнике ABC ∠C = 180° − 48° − 67° = 65°. При подобии вершине C соответствует F, поэтому ∠F = 65°.',
+    resultMarks:[angleMark(2,2)],reveal:[givenAngle(0,2,'65°'),givenAngle(1,2,'65°')],answer:'∠F = 65°'
+  }),
+  aa('Два прямоугольных треугольника',{
+    shape:byAngles(90,30),layout:{rightTurn:-16},
+    condition:'В треугольниках ABC и DEF углы A и D прямые, а ∠B = ∠E = 30°. Известно, что BC = 14 см, EF = 21 см и AC = 7 см. Найдите DF.',
+    given:[givenAngle(0,0,'90°'),givenAngle(1,0,'90°'),givenAngle(0,1,'30°'),givenAngle(1,1,'30°'),givenEdge(0,2,'14'),givenEdge(1,2,'21'),givenEdge(0,1,'7'),givenEdge(1,1,'?')],
+    right:[0],first:'Прямые углы A и D равны. Отметим их квадратами.',
+    second:'Острые углы B и E равны 30° по условию.',
+    resultTitle:'Находим катет DF',result:scaleLine('DF','AC','EF','BC')+' = '+frac(21,14)+'. Значит, DF = 7 · 1,5 = 10,5 см.',
+    resultMarks:[edgeMark(1,0),edgeMark(2,1)],reveal:[givenEdge(1,1,'10,5')],answer:'DF = 10,5 см'
+  }),
+  aa('Порядок вершин',{
+    vertices:'KLM PRQ',shape:byAngles(30,60),layout:{rightTurn:21},
+    condition:'Даны треугольники KLM и PQR. Углы K и P равны 30°, а углы L и R равны 60°. KL = 12 см, PR = 18 см, LM = 6 см. Найдите QR.',
+    given:[givenAngle(0,0,'30°'),givenAngle(1,0,'30°'),givenAngle(0,1,'60°'),givenAngle(1,1,'60°'),givenEdge(0,0,'12'),givenEdge(1,0,'18'),givenEdge(0,2,'6'),givenEdge(1,2,'?')],
+    first:'Угол K соответствует углу P. Оба равны 30°.',
+    second:'Угол L соответствует углу R. Оба равны 60°. Оставшиеся вершины M и Q тоже соответствуют друг другу.',
+    resultTitle:'Находим QR',result:'Стороне LM соответствует сторона RQ. '+scaleLine('QR','LM','PR','KL')+' = '+frac(18,12)+'. Поэтому QR = 6 · 1,5 = 9 см.',
+    resultMarks:[edgeMark(2,0),edgeMark(0,1)],reveal:[givenEdge(1,2,'9')],answer:'QR = 9 см'
+  }),
+  aa('Отрезок внутри треугольника',{
+    vertices:'ADE ABC',shape:[12,15,57],layout:{kind:'nested',factor:3/2},
+    condition:'В треугольнике ABC точки D и E лежат на сторонах AB и AC, причём DE ∥ BC. AD = 8 см, AB = 12 см, AC = 15 см. Найдите AE.',
+    given:[givenEdge(0,0,'8'),givenEdge(1,0,'12'),givenEdge(1,1,'15'),givenEdge(0,1,'?')],
+    first:'Угол A общий для треугольников ADE и ABC. Две дуги показывают один и тот же угол.',
+    second:'∠ADE = ∠ABC. Это соответственные углы при параллельных прямых DE и BC и секущей AB.',
+    resultTitle:'Находим AE',result:scaleLine('AE','AC','AD','AB')+' = '+frac(8,12)+'. Поэтому AE = 15 · '+frac(2,3)+' = 10 см.',
+    resultMarks:[edgeMark(1,0),edgeMark(0,1)],reveal:[givenEdge(0,1,'10')],answer:'AE = 10 см'
+  }),
+  aa('Углы при пересечении прямых',{
+    vertices:'OAB OCD',shape:[6,8,72],layout:{kind:'cross',factor:1.5},
+    condition:'Прямые AC и BD пересекаются в точке O, причём AB ∥ CD. OA = 6 см, OC = 9 см, OB = 8 см. Найдите OD.',
+    given:[givenEdge(0,0,'6'),givenEdge(1,0,'9'),givenEdge(0,1,'8'),givenEdge(1,1,'?')],
+    first:'∠AOB = ∠COD, потому что это вертикальные углы.',
+    second:'∠OAB = ∠OCD. Это накрест лежащие углы при параллельных прямых AB и CD и секущей AC.',
+    resultTitle:'Находим OD',result:scaleLine('OD','OB','OC','OA')+' = '+frac(9,6)+'. Поэтому OD = 8 · 1,5 = 12 см.',
+    resultMarks:[edgeMark(1,0),edgeMark(0,1)],reveal:[givenEdge(1,1,'12')],answer:'OD = 12 см'
+  }),
+  sas('Две стороны и угол 65°',{
+    shape:[6,8,65],
+    condition:'AB = 6 см, AC = 8 см, DE = 9 см, DF = 12 см, ∠A = ∠D = 65°. Докажите подобие треугольников ABC и DEF. Во сколько раз сторона треугольника DEF больше соответствующей стороны треугольника ABC?',
+    given:[givenEdge(0,0,'6'),givenEdge(0,1,'8'),givenEdge(1,0,'9'),givenEdge(1,1,'12'),givenAngle(0,0,'65°'),givenAngle(1,0,'65°')],
+    ratios:scaleLine('DE','AB',9,6)+' = 1,5 и '+scaleLine('DF','AC',12,8)+' = 1,5.',
+    angle:'Угол A лежит между AB и AC, а угол D — между DE и DF. Оба угла равны 65°.',
+    resultTitle:'Находим коэффициент увеличения',result:'Делим сторону треугольника DEF на соответствующую сторону треугольника ABC. Получаем '+frac(9,6)+' = 1,5.',
+    answer:'В 1,5 раза'
+  }),
+  sas('Пропорциональные катеты',{
+    shape:[5,12,90],layout:{rightTurn:12},
+    condition:'Углы A и D прямые. AB = 5 см, AC = 12 см, DE = 10 см и DF = 24 см. Гипотенуза BC равна 13 см. Найдите EF с помощью подобия.',
+    given:[givenEdge(0,0,'5'),givenEdge(0,1,'12'),givenEdge(1,0,'10'),givenEdge(1,1,'24'),givenAngle(0,0,'90°'),givenAngle(1,0,'90°'),givenEdge(0,2,'13'),givenEdge(1,2,'?')],
+    ratios:scaleLine('DE','AB','DF','AC')+' = 2, так как '+frac(10,5)+' = '+frac(24,12)+' = 2.',
+    angle:'Между двумя катетами в каждом треугольнике лежит прямой угол. Поэтому ∠A = ∠D.',
+    right:true,resultTitle:'Находим гипотенузу',result:'Гипотенузы BC и EF соответствуют друг другу. Поэтому EF = 13 · 2 = 26 см.',
+    resultMarks:[edgeMark(2,0)],reveal:[givenEdge(1,2,'26')],answer:'EF = 26 см'
+  }),
+  sas('Какая сторона соответствует BC?',{
+    vertices:'ABC SRT',shape:[10,14,54],layout:{rightTurn:-24},
+    condition:'Даны треугольники ABC и RST. AB = 10 см, AC = 14 см, RS = 15 см, ST = 21 см, ∠A = ∠S = 54°. Докажите подобие и укажите сторону, соответствующую BC.',
+    given:[givenEdge(0,0,'10'),givenEdge(0,1,'14'),givenEdge(1,0,'15'),givenEdge(1,1,'21'),givenAngle(0,0,'54°'),givenAngle(1,0,'54°')],
+    ratios:scaleLine('SR','AB','ST','AC')+' = 1,5, поскольку '+frac(15,10)+' = '+frac(21,14)+'.',
+    angle:'Стороны AB и AC образуют угол A. Стороны SR и ST образуют угол S. Углы равны по условию.',
+    resultTitle:'Сопоставляем оставшиеся стороны',result:'Вершине B соответствует R, а вершине C — T. Значит, BC соответствует RT.',
+    resultMarks:[edgeMark(2,0)],answer:'Стороне BC соответствует RT'
+  }),
+  sas('Докажите, что отрезки параллельны',{
+    vertices:'ADE ABC',shape:[15,20,55],layout:{kind:'nested',factor:5/2,noParallel:true},
+    condition:'Точки D и E лежат на сторонах AB и AC треугольника ABC. AD = 6 см, AB = 15 см, AE = 8 см, AC = 20 см. Докажите, что DE ∥ BC.',
+    given:[givenEdge(0,0,'6'),givenEdge(1,0,'15'),givenEdge(0,1,'8'),givenEdge(1,1,'20')],
+    ratios:scaleLine('AD','AB','AE','AC')+' = '+frac(2,5)+', потому что '+frac(6,15)+' = '+frac(8,20)+'.',
+    angle:'Угол между AD и AE совпадает с углом между AB и AC. Это общий угол A.',
+    resultTitle:'Доказываем параллельность',result:'Из подобия следует, что ∠ADE = ∠ABC. Это равные соответственные углы, поэтому DE ∥ BC.',
+    resultMarks:[angleMark(1,1),parallelMark(2)],answer:'DE ∥ BC'
+  }),
+  sas('Диагональные распорки',{
+    shape:[2.4,3.2,90],layout:{rightTurn:0},
+    condition:'Две прямоугольные рамы имеют стороны 2,4 м и 3,2 м, а также 3,6 м и 4,8 м соответственно. Диагональная распорка в меньшей раме имеет длину 4 м. Найдите длину распорки в большей раме.',
+    given:[givenEdge(0,0,'2,4'),givenEdge(0,1,'3,2'),givenEdge(1,0,'3,6'),givenEdge(1,1,'4,8'),givenEdge(0,2,'4'),givenEdge(1,2,'?')],
+    ratios:'Сравним ширины рам и их высоты. '+frac('3,6','2,4')+' = '+frac('4,8','3,2')+' = 1,5.',
+    angle:'Диагональ и две смежные стороны каждой рамы образуют треугольник. Угол между сторонами рамы прямой.',
+    right:true,resultTitle:'Находим длину распорки',result:'Диагональные распорки соответствуют гипотенузам BC и EF. Длина большей распорки: 4 · 1,5 = 6 м.',
+    resultMarks:[edgeMark(2,0)],reveal:[givenEdge(1,2,'6')],answer:'6 м'
+  }),
+  sss('От трёх сторон к углу',{
+    shape:bySides(3,4,5),
+    condition:'AB = 3 см, AC = 4 см, BC = 5 см. DE = 6 см, DF = 8 см, EF = 10 см. Угол A прямой. Используя подобие, найдите угол D.',
+    given:[givenEdge(0,0,'3'),givenEdge(0,1,'4'),givenEdge(0,2,'5'),givenEdge(1,0,'6'),givenEdge(1,1,'8'),givenEdge(1,2,'10'),givenAngle(0,0,'90°'),givenAngle(1,0,'?')],
+    first:'Сравним короткие стороны. '+scaleLine('DE','AB',6,3)+' = 2.',
+    second:'Сравним стороны средней длины. '+scaleLine('DF','AC',8,4)+' = 2.',
+    third:'Сравним длинные стороны. '+scaleLine('EF','BC',10,5)+' = 2. Все три отношения равны.',
+    resultTitle:'Находим угол D',result:'В подобных треугольниках соответствующие углы равны. Угол D соответствует прямому углу A.',
+    resultMarks:[angleMark(0,0,true)],reveal:[givenAngle(1,0,'90°')],answer:'∠D = 90°'
+  }),
+  sss('Стороны и периметр',{
+    shape:bySides(6,7,8),layout:{rightTurn:16},
+    condition:'Стороны треугольника ABC равны 6 см, 7 см и 8 см, а стороны треугольника DEF — 9 см, 10,5 см и 12 см. Докажите подобие. Во сколько раз периметр DEF больше периметра ABC?',
+    given:[givenEdge(0,0,'6'),givenEdge(0,1,'7'),givenEdge(0,2,'8'),givenEdge(1,0,'9'),givenEdge(1,1,'10,5'),givenEdge(1,2,'12')],
+    first:'Короткие стороны дают отношение '+frac(9,6)+' = 1,5.',
+    second:'Стороны средней длины дают отношение '+frac('10,5',7)+' = 1,5.',
+    third:'Длинные стороны дают отношение '+frac(12,8)+' = 1,5. Все три отношения равны.',
+    resultTitle:'Сравниваем периметры',result:'Каждая сторона DEF в 1,5 раза больше соответствующей стороны ABC. Сумма трёх сторон увеличивается во столько же раз.',
+    answer:'В 1,5 раза'
+  }),
+  sss('Соответствие вершин по сторонам',{
+    vertices:'ABC MKL',shape:bySides(8,10,12),layout:{rightTurn:-31},
+    condition:'AB = 8 см, AC = 10 см, BC = 12 см, KL = 18 см, LM = 15 см, MK = 12 см. Докажите подобие треугольников и запишите вершины в соответствующем порядке.',
+    given:[givenEdge(0,0,'8'),givenEdge(0,1,'10'),givenEdge(0,2,'12'),givenEdge(1,0,'12'),givenEdge(1,1,'15'),givenEdge(1,2,'18')],
+    first:'Короткие стороны AB и MK соответствуют друг другу. '+frac(12,8)+' = 1,5.',
+    second:'Стороны AC и ML имеют среднюю длину. '+frac(15,10)+' = 1,5.',
+    third:'Длинные стороны BC и KL дают то же отношение. '+frac(18,12)+' = 1,5.',
+    resultTitle:'Записываем вершины по порядку',result:'Стороны AB и AC сходятся в вершине A. Соответствующие им MK и ML сходятся в M. Получаем A ↔ M, B ↔ K, C ↔ L.',
+    answer:'△ABC ∼ △MKL'
+  }),
+  sss('Равнобедренные треугольники',{
+    shape:bySides(5,5,6),layout:{rightTurn:23},
+    condition:'AB = AC = 5 см, BC = 6 см. DE = DF = 7,5 см, EF = 9 см. Докажите подобие и найдите угол треугольника DEF, который обязательно равен углу A.',
+    given:[givenEdge(0,0,'5'),givenEdge(0,1,'5'),givenEdge(0,2,'6'),givenEdge(1,0,'7,5'),givenEdge(1,1,'7,5'),givenEdge(1,2,'9')],
+    first:'Сравним боковые стороны AB и DE. '+frac('7,5',5)+' = 1,5.',
+    second:'Другая пара боковых сторон AC и DF даёт такое же отношение. '+frac('7,5',5)+' = 1,5.',
+    third:'Сравним основания BC и EF. '+frac(9,6)+' = 1,5.',
+    resultTitle:'Находим соответствующий угол',result:'Угол A лежит между равными боковыми сторонами ABC. В треугольнике DEF между равными боковыми сторонами лежит угол D.',
+    resultMarks:[angleMark(0,0)],answer:'∠A = ∠D'
+  }),
+  sss('Недостающие стороны',{
+    shape:bySides(9,12,15),layout:{rightTurn:18},
+    condition:'Периметр ABC равен 36 см, AB = 9 см, AC = 12 см. Периметр DEF равен 24 см, DE = 6 см, DF = 8 см. Докажите подобие и найдите отношение BC к EF.',
+    given:[givenEdge(0,0,'9'),givenEdge(0,1,'12'),givenEdge(0,2,'?'),givenEdge(1,0,'6'),givenEdge(1,1,'8'),givenEdge(1,2,'?')],
+    prep:identify('Находим третьи стороны','<p>BC = 36 − 9 − 12 = 15 см.</p><p>EF = 24 − 6 − 8 = 10 см.</p>',[edgeMark(2,2)],{reveal:[givenEdge(0,2,'15'),givenEdge(1,2,'10')]}),
+    first:'Сравним AB и DE. '+frac(9,6)+' = 1,5.',
+    second:'Сравним AC и DF. '+frac(12,8)+' = 1,5.',
+    third:'Сравним вычисленные стороны BC и EF. '+frac(15,10)+' = 1,5. Все три отношения равны.',
+    resultTitle:'Записываем отношение',result:'BC и EF — соответствующие стороны. Отношение BC к EF равно 15 : 10 = 3 : 2.',
+    answer:'BC : EF = 3 : 2'
+  })
+];
+
+const edges = [[0,1],[0,2],[1,2]];
+const add = (a,b) => [a[0]+b[0],a[1]+b[1]];
+const sub = (a,b) => [a[0]-b[0],a[1]-b[1]];
+const times = (a,k) => [a[0]*k,a[1]*k];
+const length = a => Math.hypot(...a);
+const unit = a => times(a,1/length(a));
+const polar = angle => [Math.cos(angle),Math.sin(angle)];
+const direction = a => Math.atan2(a[1],a[0]);
+const midpoint = (a,b,t=.5) => add(a,times(sub(b,a),t));
+const coords = a => a.map(n=>n.toFixed(2)).join(' ');
+const pt = a => 'x="'+a[0].toFixed(2)+'" y="'+a[1].toFixed(2)+'"';
+const polygon = tri => tri.map(coords).join(' ');
+const edgePoints = (tri,i) => edges[i].map(v=>tri[v]);
+const path = (d,cls,draw=false) => '<path class="'+cls+'" d="'+d+'"'+(draw?' pathLength="1"':'')+'/>';
+const segment = (a,b,cls,draw=false) => path('M '+coords(a)+' L '+coords(b),cls,draw);
+
+function rotate([x,y],a) {
+  return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+}
+
+function fitBounds(points) {
+  const xs = points.map(p=>p[0]);
+  const ys = points.map(p=>p[1]);
+  const min = [Math.min(...xs),Math.min(...ys)];
+  const max = [Math.max(...xs),Math.max(...ys)];
+  return {center:midpoint(min,max), size:sub(max,min)};
+}
+
+function makeGeometry(shape, layout) {
+  const [ab,ac,angle] = shape;
+  const first = [[0,0],[ab,0],times(polar(-deg(angle)),ac)];
+  const {kind, factor=1.42, rightTurn=4, frame=false} = layout;
+  const framePoints = tri => frame ? [...tri,add(tri[1],sub(tri[2],tri[0]))] : tri;
+  const turnLeft = kind==='cross' ? 14 : kind==='nested' ? -8 : 0;
+  const turnRight = kind==='cross' ? 194 : kind==='nested' ? -8 : rightTurn;
+  const raw = [first.map(p=>rotate(p,deg(turnLeft))), first.map(p=>times(rotate(p,deg(turnRight)),factor))];
+
+  if (kind==='nested' || kind==='cross') {
+    const {center,size} = fitBounds(raw.flat());
+    const scale = Math.min(434/size[0],212/size[1]);
+    return raw.map(tri=>tri.map(p=>add([300,145],times(sub(p,center),scale))));
+  }
+
+  const bounds = raw.map(tri=>fitBounds(framePoints(tri)));
+  const scale = Math.min(...bounds.flatMap(({size:[w,h]})=>[229/w,198/h]));
+  return raw.map((tri,i)=>tri.map(p=>add([151+298*i,149],times(sub(p,bounds[i].center),scale))));
+}
+
+function edgeNormal(tri,i) {
+  const [a,b] = edgePoints(tri,i);
+  const opposite = tri.find(p=>p!==a&&p!==b);
+  const [x,y] = unit(sub(b,a));
+  const n = [-y,x];
+  const toward = sub(opposite,a);
+  return n[0]*toward[0]+n[1]*toward[1]>0 ? times(n,-1) : n;
+}
+
+function angleGeometry(tri,i) {
+  const origin = tri[i];
+  const next = tri.filter((_,j)=>j!==i);
+  const a = unit(sub(next[0],origin));
+  const b = unit(sub(next[1],origin));
+  return {origin,a,b,bisector:unit(add(a,b))};
+}
+
+function angleArc(tri,i,radius,count,right) {
+  const {origin,a,b} = angleGeometry(tri,i);
+  const p = r => add(origin,times(a,r));
+  const q = r => add(origin,times(b,r));
+  if (right) {
+    return path('M '+coords(p(radius))+' L '+coords(add(origin,times(add(a,b),radius)))+' L '+coords(q(radius)),'angle draw',true);
+  }
+  const sweep = a[0]*b[1]-a[1]*b[0]>0 ? 1 : 0;
+  return Array.from({length:count},(_,j)=>{
+    const r=radius+j*6;
+    return path('M '+coords(p(r))+' A '+r+' '+r+' 0 0 '+sweep+' '+coords(q(r)),'angle draw',true);
+  }).join('');
+}
+
+function parallelArrow(tri,i) {
+  const [a,b] = edgePoints(tri,i);
+  let v = unit(sub(b,a));
+  if(v[0]<0) v=times(v,-1);
+  const normal = [-v[1],v[0]];
+  const center = midpoint(a,b,.6);
+  const back = add(center,times(v,-5));
+  const front = add(center,times(v,5));
+  return path('M '+coords(add(back,times(normal,5)))+' L '+coords(front)+' L '+coords(add(back,times(normal,-5))),'parallel');
+}
+
+function markLayer(mark,tris,layout,fresh) {
+  const {type,index,color,right} = mark;
+  const shared = layout.kind==='nested' && index===0;
+  const arcRadius = (tri,i) => shared ? 19+i*12 : Math.min(23,Math.min(...tri.filter((_,j)=>j!==index).map(p=>length(sub(p,tri[index]))))*.24);
+  const anchor = tri => type==='angle'
+    ? add(tri[index],times(angleGeometry(tri,index).bisector,23))
+    : midpoint(...edgePoints(tri,index));
+  let guide='';
+  if(!layout.kind && fresh && type!=='parallel') {
+    const [a,b]=tris.map(anchor);
+    const m = midpoint(a,b);
+    guide=path('M '+coords(a)+' Q '+coords(add(m,[0,26]))+' '+coords(b),'guide')
+      +[a,b].map(p=>'<circle class="endpoint" cx="'+p[0]+'" cy="'+p[1]+'" r="3"/>').join('');
+  }
+  const marks = tris.map((tri,i)=>{
+    const cls = fresh ? 'fresh '+(i?'second':'') : '';
+    let markup;
+    if(type==='angle') markup=angleArc(tri,index,arcRadius(tri,i),color===1?2:1,right);
+    else if(type==='edge') {
+      const [a,b] = edgePoints(tri,index);
+      const offset = layout.kind==='nested'&&index<2 ? times(edgeNormal(tri,index),i?3:-3) : [0,0];
+      markup=segment(add(a,offset),add(b,offset),'edge draw',true);
+    } else markup=parallelArrow(tri,index);
+    return '<g class="'+cls+'">'+markup+'</g>';
+  }).join('');
+  return '<g class="'+colors[color]+'">'+(guide?'<g class="fresh">'+guide+'</g>':'')+marks+'</g>';
+}
+
+function textAt(point, value, cls) {
+  return '<text '+pt(point)+' text-anchor="middle" dominant-baseline="central" class="'+cls+'">'+value+'</text>';
+}
+
+function pointLabels(tris,vertices,layout) {
+  const kinds = vertices.split(' ');
+  return tris.map((tri,i)=>tri.map((point,j)=>{
+    if(layout.kind&&i===1&&j===0) return '';
+    const outward = times(angleGeometry(tri,j).bisector,-1);
+    const offset = layout.kind==='cross'&&j===0 ? [0,-20] : times(outward,17);
+    return '<circle class="dot" cx="'+point[0]+'" cy="'+point[1]+'" r="3"/>'+textAt(add(point,offset),kinds[i][j],'vertex');
+  }).join('')).join('');
+}
+
+function dataLabels(tris,givens,active,layout) {
+  return givens.map(({triangle,index,type,value})=>{
+    const tri=tris[triangle];
+    let anchor;
+    if(type==='angle'){
+      const {origin,bisector} = angleGeometry(tri,index);
+      const sideLengths = tri.filter((_,j)=>j!==index).map(p=>length(sub(p,origin)));
+      const offset = Math.min(53,Math.min(...sideLengths)*.49);
+      anchor=add(origin,times(bisector,offset));
+    } else {
+      const [a,b]=edgePoints(tri,index);
+      const t = layout.kind==='nested'&&index<2&&triangle===1 ? .83 : .5;
+      anchor=add(midpoint(a,b,t),times(edgeNormal(tri,index),layout.frame&&index<2?17:15));
+    }
+    const found = active.find(m=>m.type===type&&m.index===index);
+    return textAt(anchor,value,'data-label '+(found?colors[found.color]+' mark-text':''));
+  }).join('');
+}
+
+function diagram({shape,layout={},vertices,given=[],marks=[],fresh=[],match=false}) {
+  const tris=makeGeometry(shape,layout);
+  const shapes=tris.map((tri,i)=>{
+    let frame='';
+    if(layout.frame){
+      const corner = add(tri[1],sub(tri[2],tri[0]));
+      frame=path('M '+coords(tri[1])+' L '+coords(corner)+' L '+coords(tri[2]),'guide');
+    }
+    return frame+'<polygon class="face '+(i===1?'alt-face':'')+'" points="'+polygon(tri)+'"/>';
+  });
+  if(layout.kind==='nested') shapes.reverse();
+
+  const standard = layout.kind&&!layout.noParallel&&!marks.some(m=>m.type==='parallel')
+    ? tris.map(tri=>parallelArrow(tri,2)).join('') : '';
+  const title = vertices.split(' ').join(' и ');
+  const markup = '<svg class="diagram" viewBox="0 0 600 290" role="img" aria-label="Чертёж. Треугольники '+title+'">'+
+    shapes.join('')+
+    (match?'<polygon class="match" points="'+polygon(tris[0])+'"/>':'')+
+    standard+marks.map(mark=>markLayer(mark,tris,layout,fresh.includes(mark))).join('')+
+    pointLabels(tris,vertices,layout)+dataLabels(tris,given,marks,layout)+'</svg>';
+  return {markup,tris};
+}
+
+const ratios = [1.5,1.5,1.5,0,0,1.5,2,1.5,0,1.5,2,1.5,1.5,1.5,2/3];
+tasks.forEach((task,i)=>{
+  const layout = {...task.layout};
+  if(!layout.kind) layout.factor=ratios[i];
+  if(i===9) layout.frame=true;
+  task.layout=layout;
+});
+
+function playMatch(ghost,[source,target],animate) {
+  const ratio=length(sub(target[1],target[0]))/length(sub(source[1],source[0]));
+  const start=direction(sub(source[1],source[0]));
+  const end=direction(sub(target[1],target[0]));
+  const turn=Math.atan2(Math.sin(end-start),Math.cos(end-start))*180/Math.PI;
+  const duration=1350;
+  let started;
+
+  function draw(t) {
+    const p=midpoint(source[0],target[0],t);
+    const scale=1+(ratio-1)*t;
+    ghost.setAttribute('transform','translate('+coords(p)+') rotate('+(turn*t)+') scale('+scale+') translate('+coords(times(source[0],-1))+')');
+  }
+  function frame(now) {
+    if(!ghost.isConnected) return;
+    started ??=now;
+    const progress=Math.min(1,(now-started)/duration);
+    draw(progress*progress*(3-2*progress));
+    if(progress<1) requestAnimationFrame(frame);
+  }
+  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+  else draw(1);
+}
+
+const nav=$('#tabs');
+const panel=$('#panel');
+const previous=$('#prev');
+const next=$('#next');
+const counter=$('#counter');
+const state={tab:0, criterion:0, step:0, reached:0};
+const tabButtons=[];
+const makeTab = (label, index) => {
+  const button = document.createElement('button');
+  button.type='button';
+  button.className='tab '+(index===0?'theory-tab':'');
+  button.id='tab-'+index;
+  button.setAttribute('role','tab');
+  button.setAttribute('aria-controls','panel');
+  button.setAttribute('aria-label',index?'Задача '+index:label);
+  button.textContent=label;
+  button.addEventListener('click',()=>selectTab(index));
+  tabButtons.push(button);
+  return button;
+};
+nav.append(makeTab('Теория',0));
+for(let group=0;group<3;group++){
+  const row=document.createElement('div');
+  row.className='tab-group';
+  row.setAttribute('role','presentation');
+  for(let i=1;i<=5;i++) row.append(makeTab(String(group*5+i),group*5+i));
+  nav.append(row);
+}
+nav.addEventListener('keydown',event=>{
+  const moves={ArrowLeft:-1,ArrowRight:1};
+  const move=moves[event.key];
+  if(move || event.key==='Home' || event.key==='End'){
+    event.preventDefault();
+    const next=move?(state.tab+move+tabButtons.length)%tabButtons.length:event.key==='Home'?0:tabButtons.length-1;
+    selectTab(next,true);
+  }
+});
+
+const theory = [
+  {
+    shape:byAngles(52,66), vertices:names, layout:{factor:1.5,rightTurn:6},
+    steps:[
+      identify('Сравниваем углы','Найдите на чертеже вершины A и D, затем B и E.'),
+      identify('Первая пара углов','Углы A и D равны 52°. Отмечаем их одной дугой.',[angleMark(0,0)],{reveal:[givenAngle(0,0,'52°'),givenAngle(1,0,'52°')]}),
+      identify('Вторая пара углов','Углы B и E равны 66°. Отмечаем их двумя дугами.',[angleMark(1,1)],{reveal:[givenAngle(0,1,'66°'),givenAngle(1,1,'66°')]}),
+      identify('Применяем первый признак','Двух равных пар углов достаточно: '+formula('△ABC ∼ △DEF')+'. Оставшиеся углы C и F равны, потому что сумма углов каждого треугольника равна 180°.',[],{match:true})
+    ]
+  },
+  {
+    shape:[4,6,65], vertices:names, layout:{factor:1.5,rightTurn:9},
+    steps:[
+      identify('Выбираем стороны','Сравним две пары сторон, которые сходятся в вершинах A и D.'),
+      identify('Первая пара сторон','Сравним AB и DE. '+scaleLine('DE','AB',6,4)+' = 1,5.',[edgeMark(0,0)],{reveal:[givenEdge(0,0,'4'),givenEdge(1,0,'6')]}),
+      identify('Вторая пара сторон','Сравним AC и DF. '+scaleLine('DF','AC',9,6)+' = 1,5. Обе пары сторон пропорциональны.',[edgeMark(1,1)],{reveal:[givenEdge(0,1,'6'),givenEdge(1,1,'9')]}),
+      identify('Углы между этими сторонами','Между AB и AC лежит угол A. Между DE и DF лежит угол D. Оба равны 65°.',[angleMark(0,2)],{reveal:[givenAngle(0,0,'65°'),givenAngle(1,0,'65°')]}),
+      identify('Применяем второй признак','Две пары сторон пропорциональны и углы между ними равны, поэтому '+formula('△ABC ∼ △DEF')+'.',[],{match:true})
+    ]
+  },
+  {
+    shape:bySides(4,5,6), vertices:names, layout:{factor:1.5,rightTurn:-7},
+    steps:[
+      identify('Сопоставляем стороны','Сравним короткие стороны, затем стороны средней длины и самые длинные.'),
+      identify('Короткие стороны','Сравним AB и DE. '+scaleLine('DE','AB',6,4)+' = 1,5.',[edgeMark(0,0)],{reveal:[givenEdge(0,0,'4'),givenEdge(1,0,'6')]}),
+      identify('Стороны средней длины','Сравним AC и DF. '+scaleLine('DF','AC','7,5',5)+' = 1,5.',[edgeMark(1,1)],{reveal:[givenEdge(0,1,'5'),givenEdge(1,1,'7,5')]}),
+      identify('Длинные стороны','Сравним BC и EF. '+scaleLine('EF','BC',9,6)+' = 1,5.',[edgeMark(2,2)],{reveal:[givenEdge(0,2,'6'),givenEdge(1,2,'9')]}),
+      identify('Применяем третий признак','Все три отношения равны: '+frac('DE','AB')+' = '+frac('DF','AC')+' = '+frac('EF','BC')+'. Значит, '+formula('△ABC ∼ △DEF')+'.',[],{match:true})
+    ]
+  }
+];
+
+function activeDiagram(item,steps,animate) {
+  const given=new Map((item.given||[]).map(g=>[g.triangle+g.type+g.index,g]));
+  const active=new Map();
+  const selected=steps[state.step];
+  for(const step of steps.slice(0,state.step+1)){
+    if(step.clean) active.clear();
+    for(const mark of step.marks) active.set(mark.type+mark.index,mark);
+    for(const label of step.reveal||[]) given.set(label.triangle+label.type+label.index,label);
+  }
+  return diagram({...item,given:[...given.values()],marks:[...active.values()],fresh:animate?selected.marks:[],match:selected.match});
+}
+
+function solutionPanel(steps,heading,answer='') {
+  return '<section class="solution" aria-label="'+heading+'"><div class="solution-head"><h3>'+heading+'</h3>'+
+    '<button class="replay" type="button" id="replay"'+(state.step===0?' disabled':'')+'>↻ Повторить шаг</button></div>'+
+    '<ol class="steps">'+steps.map((item,i)=>{
+      const current=i===state.step;
+      return '<li class="step '+(current?'active':i<state.step?'complete':'')+'">'+
+        '<button type="button" class="step-button" data-step="'+i+'"'+(i>state.reached?' disabled':'')+(current?' aria-current="step"':'')+'>'+
+        '<span class="step-no" aria-hidden="true">'+(i<state.step?'✓':i+1)+'</span><span>'+item.title+'</span></button>'+
+        (current?'<div class="step-copy" aria-live="polite">'+item.html+'</div>':'')+'</li>';
+    }).join('')+'</ol>'+
+    (answer?'<div class="answer">Ответ: '+answer+'</div>':'')+'</section>';
+}
+
+function connectSteps(steps,visual,animate) {
+  counter.textContent=(state.step+1)+' / '+steps.length;
+  if(steps[state.step].match) playMatch($('.match'),visual.tris,animate);
+  $('#replay').onclick=()=>goStep(state.step,'#replay');
+  panel.querySelectorAll('.step-button').forEach(button=>{
+    button.onclick=()=>goStep(Number(button.dataset.step),'[data-step="'+button.dataset.step+'"]');
+  });
+}
+
+function renderTheory(animate=true) {
+  const index=state.criterion;
+  const criterion=criteria[index];
+  const example=theory[index];
+  const steps=example.steps;
+  const last=state.step===steps.length-1;
+  const visual=activeDiagram(example,steps,animate);
+
+  panel.innerHTML='<div class="theory"><h1>Признаки подобия треугольников</h1>'+
+    '<div class="definition"><p><strong>Подобные треугольники</strong> — треугольники, у которых соответствующие углы равны, а соответствующие стороны пропорциональны.</p>'+
+    '<p>В записи '+formula('△ABC ∼ △DEF')+' вершина A соответствует D, B — E, C — F.</p></div>'+
+    '<div class="criteria-nav" aria-label="Признаки подобия">'+criterionNames.map((name,i)=>
+      '<button class="criterion-button" type="button" data-criterion="'+i+'"'+(i===index?' aria-current="true"':'')+'>'+name+'</button>'
+    ).join('')+'</div>'+
+    '<div class="criterion-view"><header class="intro"><h2>'+criterion.name+'</h2><p class="condition">'+criterion.definition+'</p></header>'+
+    '<div class="visual sheet">'+visual.markup+'</div>'+solutionPanel(steps,'Разбор признака')+'</div></div>';
+
+  panel.querySelectorAll('.criterion-button').forEach(button=>{
+    button.onclick=()=>{
+      const i=Number(button.dataset.criterion);
+      selectCriterion(i);
+      $('[data-criterion="'+i+'"]').focus({preventScroll:true});
+    };
+  });
+  previous.disabled=index===0&&state.step===0;
+  previous.onclick=()=>{
+    if(state.step>0) goStep(state.step-1);
+    else selectCriterion(index-1,theory[index-1].steps.length-1);
+  };
+  next.textContent=last?(index<theory.length-1?criterionNames[index+1]+' →':'Перейти к задачам →'):'Дальше →';
+  next.onclick=()=>{
+    if(!last) goStep(state.step+1);
+    else if(index<theory.length-1) selectCriterion(index+1);
+    else selectTab(1,true);
+  };
+  connectSteps(steps,visual,animate);
+}
+
+function renderTask(animate=true) {
+  const task=tasks[state.tab-1];
+  const steps=[identify('Рассматриваем чертёж',task.intro),...task.steps];
+  const last=state.step===steps.length-1;
+  const visual=activeDiagram(task,steps,animate);
+
+  panel.innerHTML='<div class="task">'+
+    '<header class="intro"><h2 class="display">Задача '+state.tab+'. '+task.title+'</h2><p class="condition">'+task.condition+'</p></header>'+
+    '<div class="visual sheet">'+visual.markup+'</div>'+
+    solutionPanel(steps,'Ход решения',last?task.answer:'')+'</div>';
+
+  previous.disabled=state.step===0;
+  previous.onclick=()=>goStep(state.step-1);
+  next.textContent=last?(state.tab<tasks.length?'Следующая задача →':'К теории →'):'Дальше →';
+  next.onclick=()=>{
+    if(last) selectTab(state.tab<tasks.length?state.tab+1:0,true);
+    else goStep(state.step+1);
+  };
+  connectSteps(steps,visual,animate);
+}
+
+function goStep(step,focus) {
+  state.step=step;
+  state.reached=Math.max(step,state.reached);
+  if(state.tab) renderTask();
+  else renderTheory();
+  if(focus) $(focus).focus({preventScroll:true});
+  else if(previous.disabled&&document.activeElement===previous) next.focus({preventScroll:true});
+  $('.visual').scrollIntoView({block:'nearest'});
+}
+
+function selectCriterion(index,step=0) {
+  state.criterion=index;
+  state.step=step;
+  state.reached=step;
+  renderTheory();
+  $('.visual').scrollIntoView({block:'nearest'});
+}
+
+function selectTab(index,focus=false) {
+  state.tab=index;
+  state.criterion=0;
+  state.step=0;
+  state.reached=0;
+  tabButtons.forEach((button,i)=>{
+    button.setAttribute('aria-selected',String(i===index));
+    button.tabIndex=i===index?0:-1;
+  });
+  panel.setAttribute('aria-labelledby','tab-'+index);
+  if(index) renderTask(false);
+  else renderTheory(false);
+  if(focus) tabButtons[index].focus();
+}
+selectTab(0);
+</script>
+</body>
+</html>
